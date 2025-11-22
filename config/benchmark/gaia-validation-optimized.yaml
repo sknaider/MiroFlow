@@ -1,0 +1,32 @@
+# config/benchmark/gaia-validation-optimized.yaml
+# Optimized configuration for high-end hardware:
+# - RTX 5090 (24GB VRAM)
+# - Ryzen 9 9950 (16 cores / 32 threads)
+# - 128GB RAM
+
+defaults:
+  - default
+  - _self_
+
+name: "gaia-validation-optimized"
+
+data:
+  data_dir: "${data_dir}/gaia-val"
+
+execution:
+  max_tasks: null  # null means no limit
+
+  # OPTIMIZED: Increased from 10 to 24
+  # Rationale:
+  # - 32 threads available
+  # - Use 75% (24 threads) for tasks
+  # - Leave 25% (8 threads) for:
+  #   - OS overhead (2-3 threads)
+  #   - I/O processing (2-3 threads)
+  #   - Load spike buffer (3-4 threads)
+  # Expected impact: ~2.4x faster benchmark execution
+  max_concurrent: 24
+
+  pass_at_k: 1
+
+openai_api_key: "${oc.env:OPENAI_API_KEY,???}"

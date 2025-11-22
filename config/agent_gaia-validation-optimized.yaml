@@ -1,0 +1,51 @@
+defaults:
+  - benchmark: gaia-validation-optimized
+  - override hydra/job_logging: none
+  - _self_
+
+# Optimized GAIA Validation Configuration
+# Hardware: RTX 5090 + Ryzen 9 9950 + 128GB RAM
+
+main_agent:
+  prompt_class: MainAgentPromptBoxedAnswer
+  llm:
+    provider_class: "ClaudeAnthropicClient"
+    model_name: "claude-3-7-sonnet-20250219"
+    async_client: true
+    temperature: 1.0
+    top_p: 1.0
+    min_p: 0.0
+    top_k: -1
+    max_tokens: 8192
+    anthropic_api_key: "${oc.env:ANTHROPIC_API_KEY,???}"
+    anthropic_base_url: "${oc.env:ANTHROPIC_BASE_URL,https://api.anthropic.com}"
+    keep_tool_result: -1
+
+  tool_config:
+    - tool-reading
+    - tool-searching
+    - tool-image-video
+    - tool-audio
+    - tool-code
+
+  # Optimized turn limits for high-end hardware
+  max_turns: 25  # Increased from 20 to allow more complex reasoning
+  max_tool_calls_per_turn: 12  # Increased from 10 for better tool utilization
+
+  input_process:
+    hint_generation: false
+    hint_llm_base_url: "${oc.env:HINT_LLM_BASE_URL,https://api.openai.com/v1}"
+  output_process:
+    final_answer_extraction: false
+    final_answer_llm_base_url: "${oc.env:FINAL_ANSWER_LLM_BASE_URL,https://api.openai.com/v1}"
+
+  openai_api_key: "${oc.env:OPENAI_API_KEY,???}"
+  add_message_id: true
+  keep_tool_result: -1
+  chinese_context: "${oc.env:CHINESE_CONTEXT,false}"
+
+sub_agents: null
+
+# Output configuration
+output_dir: logs/gaia-validation-optimized
+data_dir: "${oc.env:DATA_DIR,data}"

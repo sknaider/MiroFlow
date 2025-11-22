@@ -1,0 +1,18 @@
+# config/benchmark/futurex-optimized.yaml
+# Optimized configuration for high-end hardware
+
+defaults:
+  - default
+  - _self_
+
+name: "futurex-optimized"
+
+data:
+  data_dir: "${data_dir}/futurex"
+
+execution:
+  max_tasks: null
+  max_concurrent: 24  # Optimized for 32-thread CPU
+  pass_at_k: 1
+
+openai_api_key: "${oc.env:OPENAI_API_KEY,???}"

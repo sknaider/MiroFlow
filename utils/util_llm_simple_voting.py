@@ -39,7 +39,10 @@ OPENAI_BASE_URL = "https://api.openai.com/v1"
 MAX_RETRY_ATTEMPTS = 3
 RETRY_WAIT_MIN = 1  # seconds
 RETRY_WAIT_MAX = 10  # seconds
-MAX_CONCURRENT_REQUESTS = 25  # Maximum concurrent API requests
+# OPTIMIZED for high-end hardware (RTX 5090 / Ryzen 9 9950 / 128GB RAM)
+# Increased from 25 to 50 to better utilize available resources
+# With 128GB RAM, 50 concurrent requests (~100-500MB each) use only ~25GB
+MAX_CONCURRENT_REQUESTS = int(os.environ.get("MIROFLOW_MAX_API_REQUESTS", "50"))
 SEMAPHORE_TIMEOUT = 300  # Timeout for acquiring semaphore in seconds
 VERBOSE = True
 
